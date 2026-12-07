@@ -2331,9 +2331,9 @@ function openingHero(){
  <div class="opening-content">
   <div class="opening-copy" id="opening-copy">${heroCopy(s)}</div>
   <div class="opening-card-panel">
-   <div class="opening-panel-label"><span>Chạm để mở một câu chuyện</span><span>01 — 04</span></div>
+   <div class="opening-panel-label"><span>Chạm để mở một câu chuyện</span><span>01 — ${String(HERO.slides.length).padStart(2,'0')}</span></div>
    <div class="opening-cards" id="opening-cards" aria-label="Chọn câu chuyện">${HERO.slides.map((x,i)=>`<button type="button" class="opening-card ${i===0?'selected':''}" data-hero-index="${i}" aria-pressed="${i===0}" aria-label="Xem chủ đề ${i+1}: ${esc(x.plain)}">${img(x.photo,x.alt,'',true)}<span class="opening-card-shade"></span><span class="opening-card-number">${String(i+1).padStart(2,'0')}</span><span class="opening-card-copy"><small>${esc(x.tag)}</small><strong>${esc(x.short).replace(/\n/g,'<br>')}</strong><span class="opening-card-arrow">↗</span></span></button>`).join('')}</div>
-   <div class="opening-controls"><div class="opening-arrows"><button class="opening-arrow" data-hero-step="-1" aria-label="Chủ đề trước">←</button><button class="opening-arrow" data-hero-step="1" aria-label="Chủ đề tiếp theo">→</button></div><div class="opening-meter" aria-hidden="true"><span id="opening-meter-fill"></span></div><span class="opening-counter"><strong id="opening-counter">01</strong><span>/ 04</span></span><button class="opening-autoplay" data-hero-auto aria-pressed="true" aria-label="Tạm dừng tự chuyển câu chuyện">Ⅱ</button></div>
+   <div class="opening-controls"><div class="opening-arrows"><button class="opening-arrow" data-hero-step="-1" aria-label="Chủ đề trước">←</button><button class="opening-arrow" data-hero-step="1" aria-label="Chủ đề tiếp theo">→</button></div><div class="opening-meter" aria-hidden="true"><span id="opening-meter-fill"></span></div><span class="opening-counter"><strong id="opening-counter">01</strong><span>/ ${String(HERO.slides.length).padStart(2,'0')}</span></span><button class="opening-autoplay" data-hero-auto aria-pressed="true" aria-label="Tạm dừng tự chuyển câu chuyện">Ⅱ</button></div>
    <div class="autoplay-track" aria-hidden="true"><span id="autoplay-progress"></span></div>
    <p class="opening-auto-note">Tự chuyển sau 8 giây · Dừng khi bạn tương tác</p>
   </div>
@@ -2353,7 +2353,7 @@ function setHero(index, animate=true, announce=true){
  const oldTitle=$('#opening-copy');oldTitle.innerHTML=heroCopy(s);
  $('#opening-source').textContent=s.source;$('#opening-counter').textContent=String(next+1).padStart(2,'0');
  $('#opening-meter-fill').style.width=((next+1)/n*100)+'%';
- $('.opening-panel-label>span:last-child').textContent=String(next+1).padStart(2,'0')+' — 04';
+ $('.opening-panel-label>span:last-child').textContent=String(next+1).padStart(2,'0')+' — '+String(n).padStart(2,'0');
  $$('[data-hero-index]',root).forEach((b,i)=>{b.classList.toggle('selected',i===next);b.setAttribute('aria-pressed',String(i===next));});
  if(announce)$('#opening-announcement').textContent=`Chủ đề ${next+1} trên ${n}: ${s.plain}`;
  const backdrop=$('.opening-backdrop',root);
@@ -2643,9 +2643,21 @@ function renderShellLegacy14(){
  $('#footer-slot').innerHTML=`<footer class="site-footer v9-footer"><div class="wrap"><div class="footer-grid"><div>${brand()}<p class="footer-description">Một nơi để đọc điều tử tế, tìm hiểu các điểm kết nối tại TP.HCM và chuẩn bị cho một sự đồng hành có trách nhiệm.</p></div><div><div class="footer-title">Đi thẳng đến điều bạn cần</div><div class="footer-links"><a href="#/dia-diem">Địa điểm TP.HCM</a><a href="#/hoat-dong">Lịch & hoạt động</a><a href="#/hoat-dong/ban-do">Bản đồ thiện nguyện</a><a href="#/hoat-dong/nhat-ky">Nhật ký & album</a><a href="#/dia-diem/benh-nhi">Đồng hành cùng bệnh nhi</a><a href="#/dia-diem/ong-ba">Bên ông bà</a><a href="#/tinh-nguyen">Đăng ký tình nguyện viên</a>${momoLink('Tham gia quỹ MoMo','text-link')}</div></div><div><div class="footer-title">Kết nối với trang</div><a class="footer-email" href="mailto:${EMAIL}">${EMAIL}</a><a href="${FB}" class="text-link" target="_blank" rel="noopener noreferrer">Facebook của chúng mình ↗</a><div class="z16-footer-links">${zaloLink16('Tham gia nhóm Zalo','text-link')}<button type="button" data-z16="qr">Xem mã QR Zalo</button></div></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Vì mình và bạn là người Việt Nam · TP.HCM</span><div class="footer-tools"><button data-motion-toggle><span class="motion-symbol">Ⅱ</span> <span data-motion-label>Hiệu ứng: Đang bật</span></button><button data-action="credits">Nguồn ảnh</button><button data-action="privacy">Quyền riêng tư</button><button data-action="login" data-admin-label>Đăng nhập Admin</button></div></div></div></footer>`;
  $('#main').setAttribute('role','tabpanel');updateAdminBar();syncTabs();
 }
-function heroSlidesLegacy14(){const pick=[0,6,2,4];const keys=['hero','hospital1','elder','play'];const titles=['Thấy ai khó,<br><em>có chúng ta.</em>','Giữ lại cho em<br><em>một ngày vui.</em>','Một lần ngồi lại.<br><em>Nhiều điều ấm hơn.</em>','Một cuốn sách.<br><em>Một khoảng trời.</em>'];return pick.map((idx,i)=>{const p=S.posts[idx]||DATA.posts[idx],ph=DATA.photos[keys[i]];return {title:titles[i],plain:p.title,label:['Tình người ở lại','Đồng hành cùng bệnh nhi','Bên ông bà','Cùng tuổi thơ lớn lên'][i],text:p.excerpt,photo:i===0&&S.site.hero_image?S.site.hero_image:ph.src,caption:i===0&&S.site.hero_image?(S.site.hero_caption||'Ảnh của trang'):ph.caption,source:i===0&&S.site.hero_image?'Ảnh do Admin cập nhật':ph.author+' / '+ph.provider,alt:i===0&&S.site.hero_image?(S.site.hero_caption||'Ảnh đầu trang'):ph.title,href:articleHref(p),tag:p.category,short:p.title};});}
-paths['calendar-days']='M7 2v4M17 2v4M3 9h18M4 4h16a1 1 0 0 1 1 1v15H3V5a1 1 0 0 1 1-1Z';
-paths.pin='M12 22s8-6 8-12a8 8 0 1 0-16 0c0 6 8 12 8 12ZM12 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z';
+function heroSlidesLegacy14(){
+ const posts=(Array.isArray(S.posts)?S.posts:[]).filter(p=>p&&p.status==='published'&&String(p.title||'').trim()).slice(0,4);
+ const keys=['hero','hospital1','elder','play'];
+ const titles=['Thấy ai khó,<br><em>có chúng ta.</em>','Giữ lại cho em<br><em>một ngày vui.</em>','Một lần ngồi lại.<br><em>Nhiều điều ấm hơn.</em>','Một cuốn sách.<br><em>Một khoảng trời.</em>'];
+ if(!posts.length){
+  const ph=DATA.photos?.hero||{};
+  return [{title:'Những câu chuyện tử tế<br><em>bắt đầu từ chúng mình.</em>',plain:'Vì mình và bạn là người Việt Nam',label:'Tình người ở lại',text:'Những bài viết thật sẽ xuất hiện tại đây khi được Admin công khai.',photo:S.site.hero_image||ph.src||DATA.logo,caption:S.site.hero_caption||ph.caption||'Ảnh của trang',source:S.site.hero_caption||'Ảnh của trang',alt:S.site.hero_caption||'Ảnh đầu trang',href:'#/cau-chuyen',tag:'CÂU CHUYỆN CỘNG ĐỒNG',short:'Khám phá những câu chuyện'}];
+ }
+ return posts.map((p,i)=>{
+  const ph=DATA.photos?.[keys[i]]||DATA.photos?.hero||{};
+  const photo=(i===0&&S.site.hero_image)?S.site.hero_image:(safeURL(p.cover_image,true)||ph.src||DATA.logo);
+  const caption=p.image_caption||ph.caption||'Ảnh do người đăng cung cấp.';
+  return {title:titles[i]||esc(p.title),plain:p.title,label:p.category||'Câu chuyện cộng đồng',text:p.excerpt||'Một câu chuyện được chia sẻ từ cộng đồng.',photo,caption,source:(i===0&&S.site.hero_image)?(S.site.hero_caption||'Ảnh do Admin cập nhật'):(p.author||'Vì mình và bạn'),alt:caption,href:articleHref(p),tag:p.category||'Cộng đồng',short:p.title};
+ });
+}
 function home20CurrentDate(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;}
 function home20PrimaryEvent(){const all=publishedActivity18('activities').filter(e=>e.date&&e.phase!=='cancelled').slice().sort((a,b)=>a.date.localeCompare(b.date));return all.find(e=>e.date>=home20CurrentDate())||all.at(-1)||null;}
 function home20EventRoute(e){return `#/hoat-dong/lich/${encodeURIComponent(e.id)}`;}
@@ -3381,7 +3393,7 @@ function storeWorkspace14(){
  return operation.catch(e=>{ST14.storageError=errorMessage(e);throw e;}).finally(()=>ST14.saveCount--);
 }
 function seedWorkspace14(){return {version:14,posts:copy(DATA.posts),site:copy(PUBLIC_SITE14),media:[],activities:copy(DATA.activities||[]),journals:copy(DATA.journals||[]),working:null,baseRevision:DATA.publishVersion||'v14-initial',updatedAt:new Date().toISOString(),lastExportAt:''};}
-function publicRows14(rows){return rows.filter(p=>p.status==='published').map(copy).sort((a,b)=>new Date(b.published_at||b.created_at)-new Date(a.published_at||a.created_at));}
+function publicRows14(rows){return (Array.isArray(rows)?rows:[]).filter(p=>p&&p.status==='published'&&String(p.title||'').trim()).map(copy).sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0));}
 async function loadPublic(){
  S.posts=publicRows14(S.isAdmin&&ST14.workspace?ST14.workspace.posts:DATA.posts);
  S.site=copy(S.isAdmin&&ST14.workspace?ST14.workspace.site:PUBLIC_SITE14);S.publicError='';S.loading=false;S.remoteReady=true;
